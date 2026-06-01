@@ -1,0 +1,574 @@
+[
+  {
+    "place_id": "GN001",
+    "name": "라뇨",
+    "address": "서울 강남구 논현로 842",
+    "lat": 37.5172,
+    "lng": 127.0286,
+    "category": "밥집",
+    "region": "강남·서초",
+    "review_count": 412,
+    "taste_score": 4.4,
+    "date_score": 4.7,
+    "badges": { "red_ribbon": true, "blue_ribbon": null, "michelin": null },
+    "tier": "gold",
+    "tier_reason": "레드리본 인증 + 데이트 언급 42% + 긍정률 보정 4.4",
+    "card": {
+      "signature_menu": [
+        { "name": "트러플 파스타", "note": "향이 강하지 않고 균형감 있는 트러플 오일", "sentiment": "호평" },
+        { "name": "와규 안심 스테이크", "note": "두께감이 있어 식감 만족, 소스가 과하지 않음", "sentiment": "호평" }
+      ],
+      "atmosphere": "아늑한 이탈리안 다이닝, 조명이 어둡고 테이블 간격 넓음",
+      "pros": ["조용한 분위기", "서비스 세심함", "주차 편리"],
+      "cons": ["가격대가 높음", "웨이팅 발생 가능"],
+      "tips": ["예약 필수", "창가 자리 요청 추천", "와인 페어링 추천"],
+      "tags": ["데이트", "기념일", "예약필수", "조용함", "주차가능"]
+    }
+  },
+  {
+    "place_id": "GN002",
+    "name": "스시 오마카세 준",
+    "address": "서울 강남구 청담동 145-1",
+    "lat": 37.5247,
+    "lng": 127.0476,
+    "category": "밥집",
+    "region": "강남·서초",
+    "review_count": 238,
+    "taste_score": 4.6,
+    "date_score": 4.8,
+    "badges": { "red_ribbon": true, "blue_ribbon": "weak", "michelin": null },
+    "tier": "gold",
+    "tier_reason": "레드리본 + 미슐랭 빕구르망 후보 언급 다수 + 데이트 언급 51%",
+    "card": {
+      "signature_menu": [
+        { "name": "오마카세 코스", "note": "12피스 구성, 계절 재료로 매번 달라짐", "sentiment": "호평" },
+        { "name": "우니 군함", "note": "신선도 최고, 씁쓸함 없음", "sentiment": "호평" }
+      ],
+      "atmosphere": "카운터석 위주, 셰프와 소통하는 프라이빗한 분위기",
+      "pros": ["최상급 재료", "셰프의 설명이 자세함", "조용한 환경"],
+      "cons": ["1인당 15만원 이상", "예약 한 달 전 필요"],
+      "tips": ["알레르기 사전 고지 필수", "사케 추가 주문 가능"],
+      "tags": ["데이트", "기념일", "접대/비즈니스", "예약필수", "조용함"]
+    }
+  },
+  {
+    "place_id": "GN003",
+    "name": "카페 드 파리 청담",
+    "address": "서울 강남구 청담동 11-10",
+    "lat": 37.5263,
+    "lng": 127.0502,
+    "category": "카페·디저트",
+    "region": "강남·서초",
+    "review_count": 562,
+    "taste_score": 4.1,
+    "date_score": 4.5,
+    "badges": { "red_ribbon": false, "blue_ribbon": null, "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 데이트 언급 44% + 통창 뷰 언급 빈도 높음",
+    "card": {
+      "signature_menu": [
+        { "name": "크로플", "note": "겉 바삭 속 촉촉, 크림 양이 적당함", "sentiment": "호평" },
+        { "name": "시그니처 라테", "note": "단맛 조절 가능, 라테 아트 예쁨", "sentiment": "호평" }
+      ],
+      "atmosphere": "통창으로 청담 거리 뷰, 인테리어 감각적이고 조용함",
+      "pros": ["뷰가 좋음", "좌석 간격 여유롭고 조용함", "디저트 퀄리티 높음"],
+      "cons": ["주말 웨이팅 40분 이상", "주차 불편"],
+      "tips": ["평일 오전 방문 추천", "2층 창가 자리 최고"],
+      "tags": ["데이트", "뷰맛집", "조용함"]
+    }
+  },
+  {
+    "place_id": "GN004",
+    "name": "르 생텍스 강남",
+    "address": "서울 서초구 강남대로 479",
+    "lat": 37.5012,
+    "lng": 127.0265,
+    "category": "와인바·바·라운지",
+    "region": "강남·서초",
+    "review_count": 187,
+    "taste_score": 3.8,
+    "date_score": 4.3,
+    "badges": { "red_ribbon": true, "blue_ribbon": null, "michelin": null },
+    "tier": "warn",
+    "tier_reason": "레드리본 보유하나 최근 6개월 긍정률 하락 중 (3.8→3.5 추세)",
+    "card": {
+      "signature_menu": [
+        { "name": "내추럴 와인 셀렉션", "note": "시즌마다 입고 종류 달라짐", "sentiment": "호불호" },
+        { "name": "치즈 플레이트", "note": "와인 페어링 추천, 구성이 알차나 양 적음", "sentiment": "호불호" }
+      ],
+      "atmosphere": "어두운 조명의 바 형태, 데이트 분위기 있으나 주말 소음 있음",
+      "pros": ["와인 종류 다양함", "바텐더가 친절히 추천해줌"],
+      "cons": ["주말 시끄러움", "음식 가성비 아쉬움", "서비스 들쑥날쑥"],
+      "tips": ["평일 저녁 추천", "와인만 마신다면 만족도 높음"],
+      "tags": ["데이트", "예약필수"]
+    }
+  },
+  {
+    "place_id": "GN005",
+    "name": "스카이 라운지 GN타워",
+    "address": "서울 강남구 테헤란로 152",
+    "lat": 37.5000,
+    "lng": 127.0360,
+    "category": "루프탑·뷰 맛집",
+    "region": "강남·서초",
+    "review_count": 341,
+    "taste_score": 3.9,
+    "date_score": 4.6,
+    "badges": { "red_ribbon": false, "blue_ribbon": null, "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 야경·뷰 언급 60%+ + 데이트 언급 48%",
+    "card": {
+      "signature_menu": [
+        { "name": "시그니처 칵테일", "note": "강남 야경 보며 마시면 분위기 최고", "sentiment": "호평" },
+        { "name": "파스타 세트", "note": "음식 자체는 평범하나 뷰로 커버", "sentiment": "호불호" }
+      ],
+      "atmosphere": "35층 통창 야경 뷰, 분위기 압도적",
+      "pros": ["야경이 환상적", "데이트 분위기 최고", "사진 잘 나옴"],
+      "cons": ["음식 퀄리티 가격 대비 아쉬움", "소음 있음"],
+      "tips": ["일몰 시간대 예약 추천", "창가 자리 요청 필수"],
+      "tags": ["데이트", "기념일", "뷰맛집", "예약필수"]
+    }
+  },
+  {
+    "place_id": "HD001",
+    "name": "연남동 브런치클럽",
+    "address": "서울 마포구 연남로 58",
+    "lat": 37.5633,
+    "lng": 126.9239,
+    "category": "카페·디저트",
+    "region": "홍대·연남·합정",
+    "review_count": 489,
+    "taste_score": 4.2,
+    "date_score": 4.4,
+    "badges": { "red_ribbon": false, "blue_ribbon": null, "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 브런치 데이트 언급 39% + 아늑함 언급 많음",
+    "card": {
+      "signature_menu": [
+        { "name": "에그 베네딕트", "note": "홀랜다이즈 소스가 진하고 달걀 익힘 완벽", "sentiment": "호평" },
+        { "name": "리코타 팬케이크", "note": "폭신하고 달지 않아 부담 없음", "sentiment": "호평" }
+      ],
+      "atmosphere": "빈티지 유럽풍 인테리어, 식물 장식 많고 아늑함",
+      "pros": ["아늑한 분위기", "브런치 메뉴 다양", "직원 친절"],
+      "cons": ["주말 웨이팅 심함", "자리 수 적음"],
+      "tips": ["평일 오전 11시 방문 추천", "노키즈 존"],
+      "tags": ["데이트", "조용함", "가성비"]
+    }
+  },
+  {
+    "place_id": "HD002",
+    "name": "합정 와인 창고",
+    "address": "서울 마포구 합정동 456-12",
+    "lat": 37.5497,
+    "lng": 126.9139,
+    "category": "와인바·바·라운지",
+    "region": "홍대·연남·합정",
+    "review_count": 276,
+    "taste_score": 4.3,
+    "date_score": 4.5,
+    "badges": { "red_ribbon": true, "blue_ribbon": null, "michelin": null },
+    "tier": "gold",
+    "tier_reason": "레드리본 + 데이트 언급 47% + 와인 선택폭 호평",
+    "card": {
+      "signature_menu": [
+        { "name": "부르고뉴 피노 누아", "note": "잔 단위 주문 가능, 합리적 가격", "sentiment": "호평" },
+        { "name": "샤퀴테리 보드", "note": "육류 구성 다양하고 치즈 퀄리티 좋음", "sentiment": "호평" }
+      ],
+      "atmosphere": "창고 개조 인테리어, 캐주얼하지만 로맨틱한 분위기",
+      "pros": ["와인 잔 단위 주문 가능", "음식 안주 퀄리티 높음", "직원이 와인 잘 설명해줌"],
+      "cons": ["자리 경쟁 치열", "소음 있음"],
+      "tips": ["오픈 시간에 맞춰 방문 추천", "치즈 + 와인 세트 가성비 좋음"],
+      "tags": ["데이트", "가성비", "단체가능"]
+    }
+  },
+  {
+    "place_id": "HD003",
+    "name": "홍대 앞 오마카세 소라",
+    "address": "서울 마포구 홍익로 28",
+    "lat": 37.5548,
+    "lng": 126.9252,
+    "category": "밥집",
+    "region": "홍대·연남·합정",
+    "review_count": 154,
+    "taste_score": 4.5,
+    "date_score": 4.6,
+    "badges": { "red_ribbon": false, "blue_ribbon": "weak", "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 블루리본 언급 + 데이트 언급 50% + 소규모 카운터 분위기 호평",
+    "card": {
+      "signature_menu": [
+        { "name": "계절 오마카세", "note": "10코스, 매 계절 재료 신선함", "sentiment": "호평" },
+        { "name": "도미 사시미", "note": "두께 적당하고 신선도 최고", "sentiment": "호평" }
+      ],
+      "atmosphere": "8석 카운터, 프라이빗하고 조용한 분위기",
+      "pros": ["프라이빗한 환경", "셰프 설명이 흥미로움", "재료 신선"],
+      "cons": ["예약 어려움", "가격 부담"],
+      "tips": ["2개월 전 예약 필요", "사케 페어링 추천"],
+      "tags": ["데이트", "기념일", "예약필수", "조용함"]
+    }
+  },
+  {
+    "place_id": "HD004",
+    "name": "연남 루프탑 감성",
+    "address": "서울 마포구 연남동 382-10",
+    "lat": 37.5617,
+    "lng": 126.9270,
+    "category": "루프탑·뷰 맛집",
+    "region": "홍대·연남·합정",
+    "review_count": 398,
+    "taste_score": 3.7,
+    "date_score": 4.4,
+    "badges": { "red_ribbon": false, "blue_ribbon": null, "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 루프탑 뷰 + 데이트 언급 높음, 음식은 보통",
+    "card": {
+      "signature_menu": [
+        { "name": "상그리아", "note": "과일 넣은 스페인식, 달달하고 청량함", "sentiment": "호평" },
+        { "name": "피자", "note": "음식보다 분위기를 사는 곳", "sentiment": "호불호" }
+      ],
+      "atmosphere": "연남동 전경이 보이는 루프탑, 해질녘이 특히 예쁨",
+      "pros": ["일몰 뷰 최고", "데이트 분위기 있음", "반려동물 동반 가능"],
+      "cons": ["음식 퀄리티 평범", "우천시 이용 불가"],
+      "tips": ["저녁 6~8시 황금타임", "예약 없이 방문 가능"],
+      "tags": ["데이트", "뷰맛집"]
+    }
+  },
+  {
+    "place_id": "HD005",
+    "name": "더 바인 합정",
+    "address": "서울 마포구 합정동 410-5",
+    "lat": 37.5484,
+    "lng": 126.9115,
+    "category": "와인바·바·라운지",
+    "region": "홍대·연남·합정",
+    "review_count": 89,
+    "taste_score": 3.5,
+    "date_score": 3.8,
+    "badges": { "red_ribbon": true, "blue_ribbon": null, "michelin": null },
+    "tier": "warn",
+    "tier_reason": "레드리본 보유하나 최근 리뷰 서비스·위생 불만 증가",
+    "card": {
+      "signature_menu": [
+        { "name": "내추럴 와인", "note": "독특한 풍미지만 호불호 갈림", "sentiment": "호불호" },
+        { "name": "브루스케타", "note": "양이 적고 가격 대비 아쉬움", "sentiment": "혹평" }
+      ],
+      "atmosphere": "아늑한 인테리어이나 주말에는 혼잡",
+      "pros": ["희귀 내추럴 와인 보유"],
+      "cons": ["서비스 불친절 리뷰 증가", "가격 대비 음식 아쉬움", "위생 우려 리뷰 있음"],
+      "tips": ["평일 방문 추천", "와인 리스트 확인 후 방문"],
+      "tags": ["예약필수"]
+    }
+  },
+  {
+    "place_id": "SS001",
+    "name": "성수 대림창고 다이닝",
+    "address": "서울 성동구 성수이로 78",
+    "lat": 37.5447,
+    "lng": 127.0557,
+    "category": "밥집",
+    "region": "성수·서울숲",
+    "review_count": 623,
+    "taste_score": 4.1,
+    "date_score": 4.5,
+    "badges": { "red_ribbon": true, "blue_ribbon": null, "michelin": null },
+    "tier": "gold",
+    "tier_reason": "레드리본 + 데이트 언급 41% + 분위기 호평 다수",
+    "card": {
+      "signature_menu": [
+        { "name": "토마호크 스테이크", "note": "2인 공유 추천, 불맛이 살아있음", "sentiment": "호평" },
+        { "name": "트러플 리조또", "note": "크리미하고 향 좋음, 사이드로 딱", "sentiment": "호평" }
+      ],
+      "atmosphere": "창고 개조 빈티지 공간, 높은 천장과 벽돌이 인상적",
+      "pros": ["독특한 공간감", "스테이크 퀄리티 높음", "인스타그래머블"],
+      "cons": ["가격이 높음", "주말 웨이팅 있음"],
+      "tips": ["예약 필수", "성수 산책 후 저녁 코스 추천"],
+      "tags": ["데이트", "기념일", "뷰맛집", "예약필수", "주차가능"]
+    }
+  },
+  {
+    "place_id": "SS002",
+    "name": "서울숲 테라스 카페",
+    "address": "서울 성동구 서울숲길 45",
+    "lat": 37.5440,
+    "lng": 127.0378,
+    "category": "카페·디저트",
+    "region": "성수·서울숲",
+    "review_count": 731,
+    "taste_score": 4.3,
+    "date_score": 4.6,
+    "badges": { "red_ribbon": false, "blue_ribbon": null, "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 서울숲 뷰 + 데이트 언급 53% + 커피 품질 호평",
+    "card": {
+      "signature_menu": [
+        { "name": "서울숲 라테", "note": "시그니처 메뉴, 바닐라 향이 은은함", "sentiment": "호평" },
+        { "name": "바스크 치즈케이크", "note": "속이 촉촉하고 달지 않아 커피와 잘 맞음", "sentiment": "호평" }
+      ],
+      "atmosphere": "서울숲 바로 옆 테라스, 나무 사이로 햇살 들어오는 감성",
+      "pros": ["서울숲 뷰 최고", "테라스 분위기 좋음", "커피 퀄리티 높음"],
+      "cons": ["주말 대기 길다", "야외는 날씨 의존"],
+      "tips": ["봄·가을 오전 방문 최고", "반려동물 동반 가능"],
+      "tags": ["데이트", "뷰맛집", "조용함"]
+    }
+  },
+  {
+    "place_id": "SS003",
+    "name": "성수 루프탑 바",
+    "address": "서울 성동구 아차산로 100",
+    "lat": 37.5468,
+    "lng": 127.0592,
+    "category": "루프탑·뷰 맛집",
+    "region": "성수·서울숲",
+    "review_count": 445,
+    "taste_score": 4.0,
+    "date_score": 4.7,
+    "badges": { "red_ribbon": false, "blue_ribbon": null, "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 성수 스카이라인 뷰 + 데이트 언급 55%",
+    "card": {
+      "signature_menu": [
+        { "name": "시그니처 하이볼", "note": "탄산 강하고 위스키 향이 적절", "sentiment": "호평" },
+        { "name": "치즈 감자튀김", "note": "안주로 제격, 양 넉넉", "sentiment": "호평" }
+      ],
+      "atmosphere": "성수 공장지대 뷰 루프탑, 저녁 조명 감각적",
+      "pros": ["야경 포인트 좋음", "칵테일 다양", "감성적 공간"],
+      "cons": ["추울 때 이용 불편", "음식 선택지 적음"],
+      "tips": ["담요 제공 확인 후 방문", "예약 없이 줄 서는 편"],
+      "tags": ["데이트", "뷰맛집", "단체가능"]
+    }
+  },
+  {
+    "place_id": "SS004",
+    "name": "소금집 성수",
+    "address": "서울 성동구 연무장길 32",
+    "lat": 37.5418,
+    "lng": 127.0530,
+    "category": "밥집",
+    "region": "성수·서울숲",
+    "review_count": 319,
+    "taste_score": 4.4,
+    "date_score": 4.2,
+    "badges": { "red_ribbon": true, "blue_ribbon": "weak", "michelin": null },
+    "tier": "gold",
+    "tier_reason": "레드리본 + 맛 점수 상위권 + 성수 지역 대표 밥집",
+    "card": {
+      "signature_menu": [
+        { "name": "한우 육회비빔밥", "note": "고기 신선하고 양 푸짐, 참기름 향 좋음", "sentiment": "호평" },
+        { "name": "된장찌개", "note": "구수하고 진한 맛, 집밥 느낌", "sentiment": "호평" }
+      ],
+      "atmosphere": "한옥 개조 공간, 모던하면서 따뜻한 분위기",
+      "pros": ["음식 퀄리티 최상", "공간 분위기 좋음", "가성비 있음"],
+      "cons": ["주말 대기 필수", "주차 어려움"],
+      "tips": ["오픈런 추천", "주중 점심 방문 편함"],
+      "tags": ["데이트", "가성비", "조용함"]
+    }
+  },
+  {
+    "place_id": "SS005",
+    "name": "성수 와인 소사이어티",
+    "address": "서울 성동구 성수일로 10",
+    "lat": 37.5432,
+    "lng": 127.0569,
+    "category": "와인바·바·라운지",
+    "region": "성수·서울숲",
+    "review_count": 201,
+    "taste_score": 3.6,
+    "date_score": 4.0,
+    "badges": { "red_ribbon": true, "blue_ribbon": null, "michelin": null },
+    "tier": "warn",
+    "tier_reason": "레드리본 보유하나 최근 관리 소홀 리뷰 증가 + 맛 점수 하락세",
+    "card": {
+      "signature_menu": [
+        { "name": "와인 오마카세", "note": "소믈리에 추천 코스, 다양한 지역 와인", "sentiment": "호불호" },
+        { "name": "치즈 & 하몽", "note": "수입산 치즈 다양, 하몽 두께 얇음", "sentiment": "호불호" }
+      ],
+      "atmosphere": "모던 바 스타일, 조명 어둡고 음악 볼륨 있음",
+      "pros": ["와인 선택 다양", "소믈리에 상주"],
+      "cons": ["최근 서비스 질 하락", "가격 대비 음식 아쉬움", "소음 증가"],
+      "tips": ["소믈리에 추천 코스보다 잔 주문이 낫다는 의견"],
+      "tags": ["데이트", "예약필수"]
+    }
+  },
+  {
+    "place_id": "IT001",
+    "name": "이태원 클라쓰 다이닝",
+    "address": "서울 용산구 이태원로 180",
+    "lat": 37.5344,
+    "lng": 126.9938,
+    "category": "밥집",
+    "region": "이태원·한남",
+    "review_count": 528,
+    "taste_score": 4.3,
+    "date_score": 4.5,
+    "badges": { "red_ribbon": true, "blue_ribbon": null, "michelin": "weak" },
+    "tier": "gold",
+    "tier_reason": "레드리본 + 미쉐린 언급 리뷰 다수 + 데이트 언급 43%",
+    "card": {
+      "signature_menu": [
+        { "name": "양갈비 스테이크", "note": "허브 마리네이드로 잡내 없고 육질 부드러움", "sentiment": "호평" },
+        { "name": "리코타 샐러드", "note": "신선하고 드레싱이 담백함", "sentiment": "호평" }
+      ],
+      "atmosphere": "이태원 특유의 인터내셔널 분위기, 세련된 다이닝",
+      "pros": ["음식 퀄리티 최상", "서비스 프로페셔널", "외국인 친화적"],
+      "cons": ["가격 높음", "예약 필수"],
+      "tips": ["런치 세트가 저렴하고 알참", "와인 페어링 추천"],
+      "tags": ["데이트", "기념일", "접대/비즈니스", "예약필수", "조용함"]
+    }
+  },
+  {
+    "place_id": "IT002",
+    "name": "한남 카페 노마드",
+    "address": "서울 용산구 한남대로 42",
+    "lat": 37.5370,
+    "lng": 126.9990,
+    "category": "카페·디저트",
+    "region": "이태원·한남",
+    "review_count": 412,
+    "taste_score": 4.2,
+    "date_score": 4.4,
+    "badges": { "red_ribbon": false, "blue_ribbon": null, "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 한남 감성 + 데이트 언급 46% + 커피 수준 높음",
+    "card": {
+      "signature_menu": [
+        { "name": "콜드브루 라테", "note": "진하고 부드러운 커피, 우유 비율 최적화", "sentiment": "호평" },
+        { "name": "얼그레이 티라미수", "note": "독특한 풍미, 커피향 없어 기호에 따라 좋음", "sentiment": "호불호" }
+      ],
+      "atmosphere": "한남동 빌라 1층, 아늑하고 조용한 로컬 카페",
+      "pros": ["조용하고 아늑함", "커피 퀄리티 높음", "인스타그래머블"],
+      "cons": ["자리 적음", "결제 카드만 가능"],
+      "tips": ["오전 11~1시 방문 추천", "2층 테라스 자리 있음"],
+      "tags": ["데이트", "조용함"]
+    }
+  },
+  {
+    "place_id": "IT003",
+    "name": "이태원 루프탑 360",
+    "address": "서울 용산구 보광로 120",
+    "lat": 37.5328,
+    "lng": 126.9912,
+    "category": "루프탑·뷰 맛집",
+    "region": "이태원·한남",
+    "review_count": 687,
+    "taste_score": 4.0,
+    "date_score": 4.8,
+    "badges": { "red_ribbon": false, "blue_ribbon": null, "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 서울 최고 뷰 중 하나 + 데이트 언급 62%",
+    "card": {
+      "signature_menu": [
+        { "name": "선셋 칵테일", "note": "일몰 시간에 마시면 분위기 최고", "sentiment": "호평" },
+        { "name": "스파클링 와인", "note": "잔 단위 주문 가능, 합리적 가격", "sentiment": "호평" }
+      ],
+      "atmosphere": "남산과 한강이 동시에 보이는 360도 파노라마 뷰",
+      "pros": ["뷰 최고", "데이트 분위기 압도적", "칵테일 다양"],
+      "cons": ["음식 퀄리티 기대하면 실망", "대기 있음"],
+      "tips": ["일몰 30분 전 도착 추천", "예약 가능하면 예약 필수"],
+      "tags": ["데이트", "기념일", "뷰맛집", "예약필수"]
+    }
+  },
+  {
+    "place_id": "IT004",
+    "name": "한남 비스트로 마켓",
+    "address": "서울 용산구 이태원로55나길 7",
+    "lat": 37.5385,
+    "lng": 127.0015,
+    "category": "밥집",
+    "region": "이태원·한남",
+    "review_count": 294,
+    "taste_score": 4.5,
+    "date_score": 4.3,
+    "badges": { "red_ribbon": true, "blue_ribbon": "weak", "michelin": null },
+    "tier": "gold",
+    "tier_reason": "레드리본 + 블루리본 약한 배지 + 맛 점수 상위권",
+    "card": {
+      "signature_menu": [
+        { "name": "버거 시그니처", "note": "수제 패티 두툼하고 즙이 많음, 번도 신선", "sentiment": "호평" },
+        { "name": "포치드 에그 샐러드", "note": "신선한 채소와 달걀 조합, 드레싱 풍부", "sentiment": "호평" }
+      ],
+      "atmosphere": "마켓 콘셉트의 캐주얼한 비스트로, 편안하고 활기참",
+      "pros": ["음식 퀄리티 높음", "가성비 좋음", "편안한 분위기"],
+      "cons": ["점심 시간 혼잡", "주차 어려움"],
+      "tips": ["저녁 시간 더 여유롭고 분위기 있음"],
+      "tags": ["데이트", "가성비", "단체가능"]
+    }
+  },
+  {
+    "place_id": "IT005",
+    "name": "이태원 바 씬",
+    "address": "서울 용산구 이태원동 130-3",
+    "lat": 37.5355,
+    "lng": 126.9955,
+    "category": "와인바·바·라운지",
+    "region": "이태원·한남",
+    "review_count": 178,
+    "taste_score": 3.4,
+    "date_score": 3.9,
+    "badges": { "red_ribbon": true, "blue_ribbon": null, "michelin": null },
+    "tier": "warn",
+    "tier_reason": "레드리본 보유하나 최근 리뷰 음식·위생 지적 증가",
+    "card": {
+      "signature_menu": [
+        { "name": "칵테일 메뉴", "note": "창의적 조합이나 맛 일관성 없다는 의견", "sentiment": "호불호" },
+        { "name": "안주류", "note": "최근 퀄리티 하락 리뷰 다수", "sentiment": "혹평" }
+      ],
+      "atmosphere": "이태원 클럽 거리 인근, 밤 분위기 있으나 혼잡",
+      "pros": ["분위기 있는 공간"],
+      "cons": ["최근 위생 문제 리뷰 있음", "서비스 불친절", "가격 대비 아쉬움"],
+      "tips": ["최근 상황 업데이트 확인 후 방문"],
+      "tags": []
+    }
+  },
+  {
+    "place_id": "GN006",
+    "name": "강남 미트클럽",
+    "address": "서울 강남구 논현로 709",
+    "lat": 37.5155,
+    "lng": 127.0240,
+    "category": "밥집",
+    "region": "강남·서초",
+    "review_count": 356,
+    "taste_score": 4.5,
+    "date_score": 4.3,
+    "badges": { "red_ribbon": false, "blue_ribbon": "weak", "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 맛 점수 최상위권 + 블루리본 언급 + 기념일 언급 높음",
+    "card": {
+      "signature_menu": [
+        { "name": "드라이에이징 립아이", "note": "21일 숙성, 깊은 풍미와 부드러운 식감", "sentiment": "호평" },
+        { "name": "시저 샐러드", "note": "크루통 바삭하고 드레싱 짜지 않음", "sentiment": "호평" }
+      ],
+      "atmosphere": "어두운 조명의 아메리칸 스테이크하우스 분위기",
+      "pros": ["스테이크 퀄리티 최상", "와인 리스트 다양", "조용한 분위기"],
+      "cons": ["가격이 매우 높음", "예약 필수"],
+      "tips": ["기념일 스페셜 메뉴 문의 추천", "사이드 트러플 감자 추가 필수"],
+      "tags": ["데이트", "기념일", "접대/비즈니스", "예약필수", "조용함", "주차가능"]
+    }
+  },
+  {
+    "place_id": "HD006",
+    "name": "홍대 감성 카페 플리",
+    "address": "서울 마포구 와우산로 88",
+    "lat": 37.5562,
+    "lng": 126.9268,
+    "category": "카페·디저트",
+    "region": "홍대·연남·합정",
+    "review_count": 892,
+    "taste_score": 4.0,
+    "date_score": 4.3,
+    "badges": { "red_ribbon": false, "blue_ribbon": null, "michelin": null },
+    "tier": "hidden",
+    "tier_reason": "배지 없지만 인기 높고 데이트 언급 38% + 독특한 메뉴 호평",
+    "card": {
+      "signature_menu": [
+        { "name": "달고나 라테", "note": "인스타 감성, 달달함 조절 가능", "sentiment": "호평" },
+        { "name": "수플레 팬케이크", "note": "30분 기다릴 가치 있는 폭신함", "sentiment": "호평" }
+      ],
+      "atmosphere": "홍대 특유의 힙한 감성, 젊고 활기찬 분위기",
+      "pros": ["유니크한 메뉴", "인테리어 사진 잘 나옴", "접근성 좋음"],
+      "cons": ["항상 웨이팅 있음", "소음 있음"],
+      "tips": ["오픈 직후 방문 추천", "수플레 팬케이크 사전 주문 가능"],
+      "tags": ["데이트", "가성비"]
+    }
+  }
+]

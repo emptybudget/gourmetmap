@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>데이트 맛집 지도</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Noto Sans KR', sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ── 상단 바 ── */
+    #topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 16px;
+      background: #1a1a2e;
+      color: #fff;
+      flex-shrink: 0;
+      z-index: 1000;
+    }
+    #topbar h1 { font-size: 17px; font-weight: 700; flex: 1; }
+
+    #date-mode-btn {
+      padding: 6px 14px;
+      border-radius: 20px;
+      border: 2px solid #e91e8c;
+      background: transparent;
+      color: #e91e8c;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    #date-mode-btn.on {
+      background: #e91e8c;
+      color: #fff;
+    }
+
+    /* ── 메인 레이아웃 ── */
+    #main {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* ── 사이드바 ── */
+    #sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: #f8f9fa;
+      border-right: 1px solid #e0e0e0;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .filter-section h3 {
+      font-size: 12px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 14px;
+      border: 1.5px solid #ccc;
+      background: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .chip:hover { border-color: #666; }
+    .chip.active { background: #1a1a2e; color: #fff; border-color: #1a1a2e; }
+    .chip.badge-active { background: #c0392b; color: #fff; border-color: #c0392b; }
+
+    #result-count {
+      font-size: 12px;
+      color: #888;
+      padding-top: 4px;
+    }
+
+    /* ── 지도 ── */
+    #map { flex: 1; }
+
+    /* ── 상세 패널 ── */
+    #detail-panel {
+      width: 320px;
+      flex-shrink: 0;
+      background: #fff;
+      border-left: 1px solid #e0e0e0;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #detail-panel.open { display: flex; }
+
+    #detail-header {
+      padding: 14px 16px;
+      background: #1a1a2e;
+      color: #fff;
+    }
+    #detail-header h2 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+
+    .score-row {
+      display: flex;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .score-item { display: flex; align-items: center; gap: 4px; }
+    .score-label { opacity: 0.7; }
+    .score-value { font-weight: 700; }
+
+    #detail-badges { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+    .badge-chip {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .badge-red   { background: #c0392b; color: #fff; }
+    .badge-blue  { background: #2980b9; color: #fff; }
+    .badge-mich  { background: #e74c3c; color: #fff; }
+    .badge-weak  { opacity: 0.6; }
+
+    #detail-tier-reason {
+      font-size: 11px;
+      opacity: 0.8;
+      margin-top: 6px;
+    }
+
+    #detail-close {
+      position: absolute;
+      top: 12px; right: 12px;
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      border-radius: 50%;
+      width: 26px; height: 26px;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 26px;
+      text-align: center;
+    }
+
+    #detail-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+    }
+
+    .detail-section { margin-bottom: 14px; }
+    .detail-section h4 {
+      font-size: 11px;
+      font-weight: 700;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .menu-item {
+      margin-bottom: 6px;
+      padding: 8px 10px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    .menu-name { font-size: 13px; font-weight: 600; }
+    .menu-note { font-size: 12px; color: #555; margin-top: 2px; }
+    .menu-sentiment {
+      display: inline-block;
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 8px;
+      margin-top: 3px;
+      font-weight: 600;
+    }
+    .sent-호평 { background: #e8f5e9; color: #2e7d32; }
+    .sent-호불호 { background: #fff3e0; color: #e65100; }
+    .sent-혹평 { background: #ffebee; color: #c62828; }
+
+    .atmosphere-text { font-size: 13px; color: #333; line-height: 1.5; }
+
+    .bullet-list { list-style: none; padding: 0; }
+    .bullet-list li {
+      font-size: 12px;
+      color: #333;
+      padding: 3px 0 3px 14px;
+      position: relative;
+    }
+    .bullet-list.pros li::before { content: '✓'; position: absolute; left: 0; color: #27ae60; }
+    .bullet-list.cons li::before { content: '✕'; position: absolute; left: 0; color: #e74c3c; }
+    .bullet-list.tips li::before { content: '→'; position: absolute; left: 0; color: #3498db; }
+
+    .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .tag-item {
+      font-size: 11px;
+      padding: 2px 8px;
+      background: #e8eaf6;
+      color: #3949ab;
+      border-radius: 10px;
+    }
+
+    /* ── 핀 마커 색상 ── */
+    .pin-gold   { color: #FFD700; }
+    .pin-hidden { color: #4CAF50; }
+    .pin-warn   { color: #FF6B6B; }
+
+    /* 팝업 스타일 커스텀 */
+    .leaflet-popup-content-wrapper { border-radius: 10px; }
+    .leaflet-popup-content { margin: 10px 14px; font-size: 13px; }
+    .popup-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .popup-scores { color: #555; font-size: 12px; }
+    .popup-reason { font-size: 11px; color: #888; margin-top: 4px; }
+    .popup-detail-btn {
+      margin-top: 8px;
+      padding: 5px 12px;
+      background: #1a1a2e;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+<div id="topbar">
+  <h1>🗺️ 데이트 맛집 지도</h1>
+  <span id="result-count"></span>
+  <button id="date-mode-btn">💕 데이트 모드</button>
+</div>
+
+<div id="main">
+  <!-- 사이드바 필터 -->
+  <div id="sidebar">
+    <div class="filter-section">
+      <h3>지역</h3>
+      <div class="chip-group" id="filter-region">
+        <div class="chip active" data-value="">전체</div>
+        <div class="chip" data-value="강남·서초">강남·서초</div>
+        <div class="chip" data-value="홍대·연남·합정">홍대·연남·합정</div>
+        <div class="chip" data-value="성수·서울숲">성수·서울숲</div>
+        <div class="chip" data-value="이태원·한남">이태원·한남</div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h3>카테고리</h3>
+      <div class="chip-group" id="filter-category">
+        <div class="chip active" data-value="">전체</div>
+        <div class="chip" data-value="밥집">밥집</div>
+        <div class="chip" data-value="카페·디저트">카페·디저트</div>
+        <div class="chip" data-value="와인바·바·라운지">와인바·바·라운지</div>
+        <div class="chip" data-value="루프탑·뷰 맛집">루프탑·뷰 맛집</div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h3>배지</h3>
+      <div class="chip-group" id="filter-badge">
+        <div class="chip active" data-value="">전체</div>
+        <div class="chip" data-value="red_ribbon">레드리본</div>
+        <div class="chip" data-value="blue_ribbon">블루리본</div>
+        <div class="chip" data-value="michelin">미쉐린</div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h3>태그</h3>
+      <div class="chip-group" id="filter-tag">
+        <div class="chip active" data-value="">전체</div>
+        <div class="chip" data-value="데이트">데이트</div>
+        <div class="chip" data-value="기념일">기념일</div>
+        <div class="chip" data-value="접대/비즈니스">접대/비즈니스</div>
+        <div class="chip" data-value="예약필수">예약필수</div>
+        <div class="chip" data-value="주차가능">주차가능</div>
+        <div class="chip" data-value="조용함">조용함</div>
+        <div class="chip" data-value="뷰맛집">뷰맛집</div>
+        <div class="chip" data-value="단체가능">단체가능</div>
+        <div class="chip" data-value="가성비">가성비</div>
+        <div class="chip" data-value="혼밥가능">혼밥가능</div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h3>등급</h3>
+      <div class="chip-group" id="filter-tier">
+        <div class="chip active" data-value="">전체</div>
+        <div class="chip" data-value="gold" style="border-color:#FFD700">⭐ Gold</div>
+        <div class="chip" data-value="hidden" style="border-color:#4CAF50">🌿 Hidden</div>
+        <div class="chip" data-value="warn" style="border-color:#FF6B6B">⚠️ Warn</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 지도 -->
+  <div id="map"></div>
+
+  <!-- 상세 패널 -->
+  <div id="detail-panel">
+    <div id="detail-header" style="position:relative">
+      <h2 id="d-name"></h2>
+      <div class="score-row">
+        <div class="score-item">
+          <span class="score-label">맛</span>
+          <span class="score-value" id="d-taste"></span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">💕 데이트</span>
+          <span class="score-value" id="d-date"></span>
+        </div>
+        <div class="score-item">
+          <span class="score-label">리뷰</span>
+          <span class="score-value" id="d-reviews"></span>
+        </div>
+      </div>
+      <div id="detail-badges"></div>
+      <div id="detail-tier-reason"></div>
+      <button id="detail-close">✕</button>
+    </div>
+    <div id="detail-body">
+      <div class="detail-section">
+        <h4>시그니처 메뉴</h4>
+        <div id="d-menus"></div>
+      </div>
+      <div class="detail-section">
+        <h4>분위기</h4>
+        <p class="atmosphere-text" id="d-atmosphere"></p>
+      </div>
+      <div class="detail-section">
+        <h4>장점</h4>
+        <ul class="bullet-list pros" id="d-pros"></ul>
+      </div>
+      <div class="detail-section">
+        <h4>단점</h4>
+        <ul class="bullet-list cons" id="d-cons"></ul>
+      </div>
+      <div class="detail-section">
+        <h4>팁</h4>
+        <ul class="bullet-list tips" id="d-tips"></ul>
+      </div>
+      <div class="detail-section">
+        <h4>태그</h4>
+        <div class="tag-list" id="d-tags"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  // ── 상태 ──
+  const state = {
+    restaurants: [],
+    dateMode: false,
+    filters: { region: '', category: '', badge: '', tag: '', tier: '' },
+    markers: {},
+    activeId: null,
+  };
+
+  // ── 지도 초기화 ──
+  const map = L.map('map').setView([37.5300, 127.0000], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© <a href="https://openstreetmap.org">OpenStreetMap</a>',
+    maxZoom: 19,
+  }).addTo(map);
+
+  // ── 핀 아이콘 생성 ──
+  function makeIcon(tier) {
+    const colors = { gold: '#FFD700', hidden: '#4CAF50', warn: '#FF6B6B' };
+    const c = colors[tier] || '#999';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="28" height="36" viewBox="0 0 28 36">
+      <path d="M14 0C6.27 0 0 6.27 0 14c0 9.63 14 22 14 22S28 23.63 28 14C28 6.27 21.73 0 14 0z" fill="${c}" stroke="#fff" stroke-width="2"/>
+      <circle cx="14" cy="14" r="6" fill="#fff" opacity="0.85"/>
+    </svg>`;
+    return L.divIcon({
+      html: svg,
+      iconSize: [28, 36],
+      iconAnchor: [14, 36],
+      popupAnchor: [0, -36],
+      className: '',
+    });
+  }
+
+  // ── 필터링 ──
+  function filterRestaurants() {
+    const { region, category, badge, tag, tier } = state.filters;
+    return state.restaurants.filter(r => {
+      if (region && r.region !== region) return false;
+      if (category && r.category !== category) return false;
+      if (tier && r.tier !== tier) return false;
+      if (badge) {
+        const b = r.badges[badge];
+        if (!b || b === null) return false;
+      }
+      if (tag && !(r.card.tags || []).includes(tag)) return false;
+      return true;
+    });
+  }
+
+  // ── 정렬 ──
+  function sortRestaurants(list) {
+    return [...list].sort((a, b) => {
+      const sa = state.dateMode ? a.date_score : a.taste_score;
+      const sb = state.dateMode ? b.date_score : b.taste_score;
+      return sb - sa;
+    });
+  }
+
+  // ── 마커 렌더 ──
+  function renderMarkers() {
+    // 기존 마커 제거
+    Object.values(state.markers).forEach(m => map.removeLayer(m));
+    state.markers = {};
+
+    const filtered = sortRestaurants(filterRestaurants());
+    document.getElementById('result-count').textContent = `${filtered.length}곳`;
+
+    filtered.forEach(r => {
+      const marker = L.marker([r.lat, r.lng], { icon: makeIcon(r.tier) });
+      const score = state.dateMode ? r.date_score : r.taste_score;
+      const scoreLabel = state.dateMode ? '💕 데이트' : '맛';
+
+      marker.bindPopup(`
+        <div class="popup-name">${r.name}</div>
+        <div class="popup-scores">
+          ${scoreLabel} <b>${score}</b> &nbsp;|&nbsp;
+          ${r.category} &nbsp;|&nbsp; ${r.region}
+        </div>
+        <div class="popup-reason">${r.tier_reason}</div>
+        <button class="popup-detail-btn" onclick="openDetail('${r.place_id}')">상세 보기 →</button>
+      `);
+      marker.addTo(map);
+      state.markers[r.place_id] = marker;
+    });
+  }
+
+  // ── 상세 패널 ──
+  function openDetail(placeId) {
+    const r = state.restaurants.find(x => x.place_id === placeId);
+    if (!r) return;
+    state.activeId = placeId;
+
+    document.getElementById('d-name').textContent = r.name;
+    document.getElementById('d-taste').textContent = r.taste_score;
+    document.getElementById('d-date').textContent = r.date_score;
+    document.getElementById('d-reviews').textContent = `${r.review_count}개`;
+
+    // 배지
+    const badgeEl = document.getElementById('detail-badges');
+    badgeEl.innerHTML = '';
+    const tierColors = { gold: '#FFD700', hidden: '#4CAF50', warn: '#FF6B6B' };
+    const tierLabels = { gold: '⭐ Gold', hidden: '🌿 Hidden', warn: '⚠️ Warn' };
+    const tierSpan = document.createElement('span');
+    tierSpan.className = 'badge-chip';
+    tierSpan.style.background = tierColors[r.tier];
+    tierSpan.style.color = r.tier === 'gold' ? '#333' : '#fff';
+    tierSpan.textContent = tierLabels[r.tier];
+    badgeEl.appendChild(tierSpan);
+
+    if (r.badges.red_ribbon) {
+      const s = document.createElement('span');
+      s.className = 'badge-chip badge-red';
+      s.textContent = '🎀 레드리본';
+      badgeEl.appendChild(s);
+    }
+    if (r.badges.blue_ribbon) {
+      const s = document.createElement('span');
+      s.className = 'badge-chip badge-blue' + (r.badges.blue_ribbon === 'weak' ? ' badge-weak' : '');
+      s.textContent = '🔵 블루리본' + (r.badges.blue_ribbon === 'weak' ? '(약)' : '');
+      badgeEl.appendChild(s);
+    }
+    if (r.badges.michelin) {
+      const s = document.createElement('span');
+      s.className = 'badge-chip badge-mich' + (r.badges.michelin === 'weak' ? ' badge-weak' : '');
+      s.textContent = '⭐ 미쉐린' + (r.badges.michelin === 'weak' ? '(언급)' : '');
+      badgeEl.appendChild(s);
+    }
+
+    document.getElementById('detail-tier-reason').textContent = r.tier_reason;
+
+    // 시그니처 메뉴
+    const menuEl = document.getElementById('d-menus');
+    menuEl.innerHTML = '';
+    (r.card.signature_menu || []).forEach(m => {
+      const div = document.createElement('div');
+      div.className = 'menu-item';
+      div.innerHTML = `
+        <div class="menu-name">${m.name}</div>
+        <div class="menu-note">${m.note}</div>
+        <span class="menu-sentiment sent-${m.sentiment}">${m.sentiment}</span>
+      `;
+      menuEl.appendChild(div);
+    });
+
+    document.getElementById('d-atmosphere').textContent = r.card.atmosphere || '';
+
+    const listItems = (items, elId) => {
+      const el = document.getElementById(elId);
+      el.innerHTML = (items || []).map(x => `<li>${x}</li>`).join('');
+    };
+    listItems(r.card.pros, 'd-pros');
+    listItems(r.card.cons, 'd-cons');
+    listItems(r.card.tips, 'd-tips');
+
+    const tagsEl = document.getElementById('d-tags');
+    tagsEl.innerHTML = (r.card.tags || []).map(t => `<span class="tag-item">${t}</span>`).join('');
+
+    document.getElementById('detail-panel').classList.add('open');
+  }
+
+  document.getElementById('detail-close').addEventListener('click', () => {
+    document.getElementById('detail-panel').classList.remove('open');
+    state.activeId = null;
+  });
+
+  // ── 데이트 모드 토글 ──
+  const dateModeBtn = document.getElementById('date-mode-btn');
+  dateModeBtn.addEventListener('click', () => {
+    state.dateMode = !state.dateMode;
+    dateModeBtn.classList.toggle('on', state.dateMode);
+    dateModeBtn.textContent = state.dateMode ? '💕 데이트 모드 ON' : '💕 데이트 모드';
+    renderMarkers();
+  });
+
+  // ── 필터 칩 클릭 ──
+  function setupChipFilter(groupId, filterKey) {
+    const group = document.getElementById(groupId);
+    group.addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      group.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      state.filters[filterKey] = chip.dataset.value;
+      renderMarkers();
+    });
+  }
+
+  setupChipFilter('filter-region', 'region');
+  setupChipFilter('filter-category', 'category');
+  setupChipFilter('filter-badge', 'badge');
+  setupChipFilter('filter-tag', 'tag');
+  setupChipFilter('filter-tier', 'tier');
+
+  // ── 데이터 로드 ──
+  fetch('./data/sample.json')
+    .then(r => r.json())
+    .then(data => {
+      state.restaurants = data;
+      renderMarkers();
+    })
+    .catch(err => {
+      console.error('데이터 로드 실패:', err);
+      document.getElementById('result-count').textContent = '데이터 로드 오류';
+    });
+</script>
+</body>
+</html>
